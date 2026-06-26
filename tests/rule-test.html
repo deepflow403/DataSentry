@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>DataSentry 规则实测 · 综合测试页</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;max-width:800px;margin:30px auto;padding:0 20px;color:#333;font-size:14px;line-height:1.6;}
+h1{color:#1a1a2e;border-bottom:3px solid #e74c3c;padding-bottom:8px;}
+h2{font-size:18px;color:#2c3e50;margin-top:28px;border-left:4px solid #3498db;padding-left:10px;}
+h3{font-size:15px;color:#555;margin-top:18px;}
+.section{border:1px solid #eee;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fff;}
+.pass{background:#e8f5e9;color:#27ae60;padding:1px 6px;border-radius:3px;}
+.fail{background:#fce4ec;color:#e74c3c;padding:1px 6px;border-radius:3px;}
+.warn{background:#fff3e0;color:#e67e22;padding:1px 6px;border-radius:3px;}
+code{background:#f5f5f5;padding:1px 5px;border-radius:3px;font-size:13px;word-break:break-all;}
+.dom-data{background:#fafbfc;padding:12px;border-radius:6px;border:1px dashed #ddd;margin:8px 0;font-family:'Courier New',monospace;font-size:13px;word-break:break-all;line-height:1.8;}
+.summary{position:sticky;top:0;background:#fff;padding:10px 0;border-bottom:2px solid #eee;z-index:10;}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:13px;margin:2px;}
+.badge-pass{background:#e8f5e9;color:#27ae60;}
+.badge-fail{background:#fce4ec;color:#e74c3c;}
+.badge-warn{background:#fff3e0;color:#e67e22;}
+.test-row{display:flex;align-items:baseline;gap:8px;padding:4px 0;border-bottom:1px solid #f8f8f8;}
+.test-label{font-weight:600;min-width:100px;font-size:13px;color:#555;}
+.test-value{font-family:'Courier New',monospace;font-size:12px;word-break:break-all;flex:1;}
+.test-status{font-size:12px;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<h1>🛡️ DataSentry 规则实测 · 综合测试页</h1>
+<p>此页面包含所有核心规则 + 高级规则的已知样本。扩展应对每个样本正确触发检测。</p>
+
+<div class="summary" id="summary">
+  <strong>测试状态：</strong>
+  <span id="totalPass" class="badge badge-pass">待测试</span>
+  <span id="totalFail" class="badge badge-fail">待测试</span>
+  <span id="totalWarn" class="badge badge-warn">待测试</span>
+  <span style="font-size:12px;color:#999;margin-left:12px;">加载扩展后刷新本页，然后打开 Popup 查看命中</span>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 核心规则                                               -->
+<!-- ════════════════════════════════════════════════════════ -->
+
+<h2>核心规则（默认启用）</h2>
+
+<div class="section">
+<h3>1. 身份证号</h3>
+<p class="dom-data">
+  我的身份证号是 110101199003074477，请保密。
+  另一个号码 320106198507163399 也请留意。
+  还有 44030519981220555X 这个含 X 的结尾。
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">110101199003074477</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">320106198507163399</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">44030519981220555X</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">123456789012345678</span><span class="test-status"><span class="badge badge-warn">不应有（无效日期）</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">110101199013074477</span><span class="test-status"><span class="badge badge-warn">不应有（13月）</span></span></div>
+</div>
+
+<div class="section">
+<h3>2. 手机号</h3>
+<p class="dom-data">
+  联系手机：13912345678 或 15898765432。
+  备用号码：17633334444，18900001111。
+  还有 16655557777 和 19988889999。
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">13912345678</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">15898765432</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">17633334444</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">18900001111</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">16655557777</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">12345678901</span><span class="test-status"><span class="badge badge-warn">不应有（12开头）</span></span></div>
+</div>
+
+<div class="section">
+<h3>3. 邮箱</h3>
+<p class="dom-data">
+  联系邮箱：admin@example.com，user@gmail.com。
+  另外：test.name+tag@company.com.cn 这种也常见。
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">admin@example.com</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">user@gmail.com</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">test.name+tag@company.com.cn</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">notanemail</span><span class="test-status"><span class="badge badge-warn">不应有（无@）</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">@example.com</span><span class="test-status"><span class="badge badge-warn">不应有（无用户名）</span></span></div>
+</div>
+
+<div class="section">
+<h3>4. 车牌（普通 / 新能源 / 港澳）</h3>
+<p class="dom-data">
+  普通车牌：京A12345、粤B88888、沪C9999学。
+  新能源小型：京AD12345、沪AF67890。
+  新能源大型：京A12345D。
+  港澳：粤Z1234港、粤Z5678澳。
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">京A12345</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">粤B88888</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">京AD12345</span><span class="test-status"><span class="badge badge-pass">应有（新能源小型）</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">沪AF67890</span><span class="test-status"><span class="badge badge-pass">应有（新能源小型）</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">京A12345D</span><span class="test-status"><span class="badge badge-pass">应有（新能源大型）</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">粤Z1234港</span><span class="test-status"><span class="badge badge-pass">应有（港澳）</span></span></div>
+</div>
+
+<div class="section">
+<h3>5. 内网 IP</h3>
+<p class="dom-data">
+  内网 IP 段检测：10.0.0.1、172.16.0.100、192.168.1.1。
+  还有 10.255.255.255、172.31.255.255。
+  以下不应被检测到：172.32.0.1（非内网段）、114.114.114.114（公网DNS）。
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">10.0.0.1</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">172.16.0.100</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">192.168.1.1</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">172.31.255.255</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">172.32.0.1</span><span class="test-status"><span class="badge badge-warn">不应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">114.114.114.114</span><span class="test-status"><span class="badge badge-warn">不应有</span></span></div>
+</div>
+
+<div class="section">
+<h3>6. JWT Token</h3>
+<p class="dom-data">
+  Bearer eyJhbGciOiJIUzI1NiIsImtpZCI6InMwMyIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3ODE2MTY5NDIsImlhdCI6MTc4MTM1NzY4MiwicGx0IjotMX0.fPOevawfcJeYOd6l2W6KChVFpXF6MI896GmbpnXIKvQ
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">eyJhbGciOiJIUzI1NiIsImtpZCI6InMwMyIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3ODE2MTY5NDIsImlhdCI6MTc4MTM1NzY4MiwicGx0IjotMX0.fPOevawfcJeYOd6l2W6KChVFpXF6MI896GmbpnXIKvQ</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">aGVsbG8gd29ybGQ=</span><span class="test-status"><span class="badge badge-warn">不应有（base64 非 JWT）</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">dGVzdC50b2tlbg==</span><span class="test-status"><span class="badge badge-warn">不应有（非 eyJ 开头）</span></span></div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 高级规则（需先在 Options 中启用）                      -->
+<!-- ════════════════════════════════════════════════════════ -->
+
+<h2>高级规则（需手动启用）</h2>
+<p style="background:#fff3e0;padding:8px 12px;border-radius:6px;font-size:13px;">
+⚠️ 高级规则默认关闭。请先在 Options → 检测规则 → 高级规则 中全部启用，然后刷新本页。
+</p>
+
+<div class="section">
+<h3>7. AWS AccessKey</h3>
+<p class="dom-data">
+  aws_access_key_id = AKIAIOSFODNN7EXAMPLE3
+  secret 里有一个 AKIA1234567890ABCDE
+  另一个测试 AKIAQWERTYUIOPASDF
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">AKIAIOSFODNN7EXAMPLE3</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">AKIA1234567890ABCDE</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">AKIA1234567890ABC</span><span class="test-status"><span class="badge badge-warn">不应有（17位，不足20）</span></span></div>
+</div>
+
+<div class="section">
+<h3>8. 阿里云 AccessKey</h3>
+<p class="dom-data">
+  aliyun_access_key = LTAIxxxxxxxxxxxxxxxxxxxxx
+  测试 LTAIxxxxxxxxxxxxxxxxxxxxx
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">LTAIxxxxxxxxxxxxxxxxxxxxx</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">LTAIxxxxxxxxxxxxxxxxxxxxx</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+</div>
+
+<div class="section">
+<h3>9. 腾讯云 SecretId</h3>
+<p class="dom-data">
+  tencent_secret_id = AKIDwJ5r3K9pLmN8bQ2cFvXzYsT6eH7aR
+  测试用 AKIDabcdefghijklmnopqrstuvwxyz
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">AKIDwJ5r3K9pLmN8bQ2cFvXzYsT6eH7aR</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">AKIDabcdefghijklmnopqrstuvwxyz</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">注意</span><span class="test-value">AKID 和 AWS 的 AKIA 前 4 位重叠。AKID 开头的值也可能被 aws_access_key 匹配吗？</span><span class="test-status"><span class="badge badge-warn">关注点</span></span></div>
+</div>
+
+<div class="section">
+<h3>10. GitHub Token</h3>
+<p class="dom-data">
+  github_token1 = ghp_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789
+  github_token2 = gho_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789
+  github_token3 = github_pat_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abc
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">ghp_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">gho_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">ghp_abcdefgh（长度不足36）</span><span class="test-status"><span class="badge badge-warn">不应有</span></span></div>
+</div>
+
+<div class="section">
+<h3>11. GitLab Token</h3>
+<p class="dom-data">
+  gitlab_token = glpat-abc123def456ghi789jkl012
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">glpat-abc123def456ghi789jkl012</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+</div>
+
+<div class="section">
+<h3>12. Private Key（PEM 头部）</h3>
+<p class="dom-data">
+  -----BEGIN RSA PRIVATE KEY-----
+  MIIEpAIBAAKCAQEA0gI5sDFaklymRH...
+  -----END RSA PRIVATE KEY-----
+
+  -----BEGIN OPENSSH PRIVATE KEY-----
+  b3BlbnNzaC1rZXktdjEAAAAABG5vbmU...
+  -----END OPENSSH PRIVATE KEY-----
+</p>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">-----BEGIN RSA PRIVATE KEY-----</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">-----BEGIN OPENSSH PRIVATE KEY-----</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">正向样本</span><span class="test-value">-----BEGIN PRIVATE KEY-----</span><span class="test-status"><span class="badge badge-pass">应有</span></span></div>
+<div class="test-row"><span class="test-label">反向样本</span><span class="test-value">-----BEGIN CERTIFICATE-----</span><span class="test-status"><span class="badge badge-warn">不应有（非 PRIVATE KEY）</span></span></div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- 测试说明                                               -->
+<!-- ════════════════════════════════════════════════════════ -->
+
+<h2>使用说明</h2>
+<div class="section" style="background:#f8f9fa;">
+<ol style="margin-left:18px;font-size:13px;">
+  <li>打开 Options → 检测规则 → 高级规则 → 全部启用 → 保存</li>
+  <li>刷新本页面</li>
+  <li>打开 DataSentry Popup（右上角扩展图标）</li>
+  <li>按上述列表逐一核对每条规则是否命中</li>
+  <li>使用筛选器按类型过滤，确认每个样本都有对应命中</li>
+  <li>反向测试样本<strong>不应</strong>出现在结果中（如有则说明误报）</li>
+</ol>
+</div>
+
+<script>
+// 自动生成摘要标记
+(function(){
+  var passes = document.querySelectorAll('.badge-pass');
+  var fails = document.querySelectorAll('.badge-fail');
+  var warns = document.querySelectorAll('.badge-warn');
+  document.getElementById('totalPass').textContent = '正向样本 ' + passes.length + ' 条';
+  document.getElementById('totalFail').textContent = '反向样本 ' + fails.length + ' 条';
+  document.getElementById('totalWarn').textContent = '关注点 ' + (document.querySelectorAll('.test-row').length - passes.length - fails.length) + ' 条';
+})();
+</script>
+
+</body>
+</html>

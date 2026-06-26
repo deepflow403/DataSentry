@@ -1,0 +1,40 @@
+{
+    "manifest_version": 3,
+    "name": "DataSentry 数据哨兵",
+    "version": "0.4.0",
+    "description": "被动检测页面中的身份证、手机号、密钥 Token 等敏感信息 — 浏览器侧敏感信息发现助手",
+    "homepage_url": "https://github.com/deepflow403/DataSentry",
+    "author": "DataSentry Contributors",
+    "permissions": ["storage", "activeTab", "webRequest"],
+    "host_permissions": ["<all_urls>"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "icons": {
+        "48": "assets/icon-48.png",
+        "128": "assets/icon-128.png"
+    },
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": {
+            "48": "assets/icon-48.png",
+            "128": "assets/icon-128.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content-hooks.js"],
+            "world": "MAIN",
+            "run_at": "document_start",
+            "all_frames": true
+        },
+        {
+            "matches": ["<all_urls>"],
+            "js": ["lib/config.js", "lib/rules.js", "lib/detector.js", "content.js"],
+            "run_at": "document_start",
+            "all_frames": true
+        }
+    ],
+    "options_page": "options/options.html"
+}

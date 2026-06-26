@@ -1,0 +1,803 @@
+/* ══════════════════════════════════════════════════════════════
+   DataSentry — Popup Theme System
+   所有颜色从 CSS 变量读取，支持 VSCode Dark+（默认）和 Terminal Green 双主题
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 浅色主题 (Light) ───────────────────────────────────── */
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --bg-tertiary: #e8e8e8;
+    --bg-input: #ffffff;
+    --bg-hover: #e8f0fe;
+    --bg-active: #d2e3fc;
+    --bg-tag: #f0f0f0;
+    --bg-context: #f8f8f8;
+    --text-primary: #222222;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --text-inverse: #ffffff;
+    --border: #e0e0e0;
+    --border-light: #f0f0f0;
+    --accent: #1565c0;
+    --accent-hover: #1976d2;
+    --accent-bg: rgba(21, 101, 192, 0.1);
+    --danger: #d32f2f;
+    --danger-bg: rgba(211, 47, 47, 0.1);
+    --success: #2e7d32;
+    --success-bg: rgba(46, 125, 50, 0.1);
+    --warning: #f9a825;
+    --badge-bg: #d32f2f;
+    --badge-text: #ffffff;
+    --empty-color: #cccccc;
+    --method-get-bg: rgba(46, 125, 50, 0.1);
+    --method-get-fg: #2e7d32;
+    --method-post-bg: rgba(21, 101, 192, 0.12);
+    --method-post-fg: #1565c0;
+    --method-put-bg: rgba(230, 81, 0, 0.12);
+    --method-put-fg: #e65100;
+    --method-patch-bg: rgba(230, 81, 0, 0.12);
+    --method-patch-fg: #e65100;
+    --method-delete-bg: rgba(211, 47, 47, 0.12);
+    --method-delete-fg: #d32f2f;
+    --method-other-bg: rgba(0, 0, 0, 0.06);
+    --method-other-fg: #666666;
+    --reqtype-fetch-bg: rgba(21, 101, 192, 0.12);
+    --reqtype-fetch-fg: #1565c0;
+    --reqtype-xhr-bg: rgba(123, 31, 162, 0.12);
+    --reqtype-xhr-fg: #7b1fa2;
+    --reqtype-dom-bg: rgba(46, 125, 50, 0.12);
+    --reqtype-dom-fg: #2e7d32;
+    --reqtype-beacon-bg: rgba(230, 81, 0, 0.12);
+    --reqtype-beacon-fg: #e65100;
+    --reqtype-ws-bg: rgba(211, 47, 47, 0.12);
+    --reqtype-ws-fg: #d32f2f;
+    --font-mono: 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* ── VSCode Dark+（默认） ───────────────────────────────── */
+:root,
+[data-theme="vscode-dark"] {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #252526;
+    --bg-tertiary: #2d2d2d;
+    --bg-input: #3c3c3c;
+    --bg-hover: #2a2d2e;
+    --bg-active: #37373d;
+    --bg-tag: #2d2d2d;
+    --bg-context: #252526;
+    --text-primary: #cccccc;
+    --text-secondary: #888888;
+    --text-muted: #555555;
+    --text-inverse: #cccccc;
+    --border: #3c3c3c;
+    --border-light: #2d2d2d;
+    --accent: #007acc;
+    --accent-hover: #0098ff;
+    --accent-bg: rgba(0, 122, 204, 0.15);
+    --danger: #f44747;
+    --danger-bg: rgba(244, 71, 71, 0.15);
+    --success: #4ec9b0;
+    --success-bg: rgba(78, 201, 176, 0.15);
+    --warning: #dcdcaa;
+    --badge-bg: #f44747;
+    --badge-text: #ffffff;
+    --empty-color: #555555;
+    /* 方法标签颜色 */
+    --method-get-bg: rgba(78, 201, 176, 0.15);
+    --method-get-fg: #4ec9b0;
+    --method-post-bg: rgba(0, 122, 204, 0.2);
+    --method-post-fg: #007acc;
+    --method-put-bg: rgba(220, 220, 170, 0.2);
+    --method-put-fg: #dcdcaa;
+    --method-patch-bg: rgba(220, 220, 170, 0.2);
+    --method-patch-fg: #dcdcaa;
+    --method-delete-bg: rgba(244, 71, 71, 0.2);
+    --method-delete-fg: #f44747;
+    --method-other-bg: rgba(200, 200, 200, 0.15);
+    --method-other-fg: #888888;
+    /* 请求类型标签 */
+    --reqtype-fetch-bg: rgba(0, 122, 204, 0.2);
+    --reqtype-fetch-fg: #007acc;
+    --reqtype-xhr-bg: rgba(200, 150, 200, 0.2);
+    --reqtype-xhr-fg: #b07cc9;
+    --reqtype-dom-bg: rgba(78, 201, 176, 0.2);
+    --reqtype-dom-fg: #4ec9b0;
+    --reqtype-beacon-bg: rgba(220, 220, 170, 0.2);
+    --reqtype-beacon-fg: #dcdcaa;
+    --reqtype-ws-bg: rgba(244, 71, 71, 0.2);
+    --reqtype-ws-fg: #f44747;
+    /* 字体 */
+    --font-mono: 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* ── Terminal Green ──────────────────────────────────────── */
+[data-theme="terminal-green"] {
+    --bg-primary: #0d0d0d;
+    --bg-secondary: #111111;
+    --bg-tertiary: #1a1a1a;
+    --bg-input: #1a1a1a;
+    --bg-hover: #002200;
+    --bg-active: #003300;
+    --bg-tag: #0a2a0a;
+    --bg-context: #111111;
+    --text-primary: #00ff00;
+    --text-secondary: #00aa00;
+    --text-muted: #005500;
+    --text-inverse: #00ff00;
+    --border: #003300;
+    --border-light: #002200;
+    --accent: #00cc00;
+    --accent-hover: #00ee00;
+    --accent-bg: rgba(0, 204, 0, 0.15);
+    --danger: #ff4444;
+    --danger-bg: rgba(255, 68, 68, 0.15);
+    --success: #00ff00;
+    --success-bg: rgba(0, 255, 0, 0.15);
+    --warning: #ffff00;
+    --badge-bg: #ff0000;
+    --badge-text: #000000;
+    --empty-color: #004400;
+    --method-get-bg: rgba(0, 255, 0, 0.15);
+    --method-get-fg: #00ff00;
+    --method-post-bg: rgba(0, 170, 0, 0.2);
+    --method-post-fg: #00aa00;
+    --method-put-bg: rgba(255, 255, 0, 0.2);
+    --method-put-fg: #ffff00;
+    --method-patch-bg: rgba(255, 255, 0, 0.2);
+    --method-patch-fg: #ffff00;
+    --method-delete-bg: rgba(255, 68, 68, 0.2);
+    --method-delete-fg: #ff4444;
+    --method-other-bg: rgba(0, 85, 0, 0.2);
+    --method-other-fg: #005500;
+    --reqtype-fetch-bg: rgba(0, 170, 0, 0.2);
+    --reqtype-fetch-fg: #00aa00;
+    --reqtype-xhr-bg: rgba(0, 200, 0, 0.15);
+    --reqtype-xhr-fg: #00cc00;
+    --reqtype-dom-bg: rgba(0, 255, 0, 0.2);
+    --reqtype-dom-fg: #00ff00;
+    --reqtype-beacon-bg: rgba(255, 255, 0, 0.2);
+    --reqtype-beacon-fg: #ffff00;
+    --reqtype-ws-bg: rgba(255, 68, 68, 0.2);
+    --reqtype-ws-fg: #ff4444;
+}
+
+/* ── 基础重置 ───────────────────────────────────────────── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 420px;
+    max-height: 520px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    overflow-y: auto;
+}
+
+/* ── 头部 ───────────────────────────────────────────────── */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-secondary);
+}
+
+.header h1 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-icon {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.badge {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 8px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: background 0.15s, color 0.15s;
+}
+.btn-icon:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+.btn-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── 输入框通用 ─────────────────────────────────────────── */
+input, select, textarea, button {
+    font-family: inherit;
+}
+
+/* ── 工具栏 ─────────────────────────────────────────────── */
+.toolbar {
+    display: flex;
+    gap: 4px;
+    padding: 6px 14px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.toolbar button {
+    padding: 3px 10px;
+    font-size: 11px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.toolbar button:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--accent);
+}
+.toolbar button:active {
+    background: var(--bg-active);
+}
+
+/* ── 过滤器 ─────────────────────────────────────────────── */
+.filters {
+    padding: 6px 14px 4px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+.filter-row:last-child {
+    margin-bottom: 0;
+}
+
+.filter-input {
+    flex: 1;
+    padding: 4px 8px 4px 26px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s;
+    min-width: 0;
+}
+.filter-input:focus {
+    border-color: var(--accent);
+}
+.filter-input::placeholder {
+    color: var(--text-muted);
+}
+.filter-input-wrap {
+    flex: 1;
+    position: relative;
+    min-width: 0;
+}
+.filter-input-wrap svg {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 13px;
+    height: 13px;
+    stroke: var(--text-muted);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.filter-select {
+    flex: 1;
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    outline: none;
+    min-width: 0;
+    cursor: pointer;
+}
+.filter-select:focus {
+    border-color: var(--accent);
+}
+.filter-select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* ── 统计条 ─────────────────────────────────────────────── */
+.stats-bar {
+    padding: 4px 14px 2px;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+    line-height: 2;
+    min-height: 0;
+}
+.stat-tag {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--bg-tag);
+    padding: 1px 8px;
+    border-radius: 8px;
+    margin: 1px 4px 1px 0;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.stat-tag:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+.stat-tag.active {
+    background: var(--accent);
+    color: var(--text-inverse);
+}
+.stat-tag strong {
+    font-weight: 600;
+}
+.stat-tag.excluded {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+.stat-tag.excluded::after {
+    content: ' \2716';
+    font-size: 10px;
+}
+
+/* ── 模式切换条 ─────────────────────────────────────────── */
+.mode-toggle-bar {
+    padding: 3px 14px 2px;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+    line-height: 1;
+}
+.mode-toggle {
+    display: flex;
+    gap: 4px;
+}
+.mode-btn {
+    font-size: 11px;
+    padding: 1px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--bg-tag);
+    color: var(--text-muted);
+    transition: all 0.15s;
+    user-select: none;
+    border: 1px solid transparent;
+}
+.mode-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+}
+.mode-btn.active {
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ── 结果区域 ───────────────────────────────────────────── */
+#results {
+    padding: 8px 14px;
+    overflow-y: auto;
+    max-height: 360px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--empty-color);
+}
+.empty-state svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--text-muted);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 8px;
+    opacity: 0.5;
+}
+.empty-state p {
+    font-size: 13px;
+    margin-top: 4px;
+}
+.empty-state .hint {
+    font-size: 11px;
+    margin-top: 6px;
+    color: var(--text-muted);
+}
+
+/* ── 来源分组 ──────────────────────────────────────────── */
+.source-group {
+    margin-bottom: 12px;
+}
+
+.source-url {
+    font-size: 11px;
+    word-break: break-all;
+    margin-bottom: 4px;
+    padding: 2px 0 4px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.source-url a,
+a.source-url {
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.source-url a:hover,
+a.source-url:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+.source-url .unknown {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+/* ── 方法标签 ──────────────────────────────────────────── */
+.method-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin-right: 4px;
+}
+.method-tag.get { background: var(--method-get-bg); color: var(--method-get-fg); }
+.method-tag.post { background: var(--method-post-bg); color: var(--method-post-fg); }
+.method-tag.put { background: var(--method-put-bg); color: var(--method-put-fg); }
+.method-tag.patch { background: var(--method-patch-bg); color: var(--method-patch-fg); }
+.method-tag.delete { background: var(--method-delete-bg); color: var(--method-delete-fg); }
+.method-tag.head { background: var(--method-other-bg); color: var(--method-other-fg); }
+.method-tag.options { background: var(--method-other-bg); color: var(--method-other-fg); }
+
+/* ── 请求类型标签 ────────────────────────────────────────── */
+.reqtype-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin-right: 4px;
+    font-weight: 500;
+}
+.reqtype-tag.fetch { background: var(--reqtype-fetch-bg); color: var(--reqtype-fetch-fg); }
+.reqtype-tag.xhr { background: var(--reqtype-xhr-bg); color: var(--reqtype-xhr-fg); }
+.reqtype-tag.dom { background: var(--reqtype-dom-bg); color: var(--reqtype-dom-fg); }
+.reqtype-tag.beacon { background: var(--reqtype-beacon-bg); color: var(--reqtype-beacon-fg); }
+.reqtype-tag.websocket { background: var(--reqtype-ws-bg); color: var(--reqtype-ws-fg); }
+
+/* ── 类型分组 ──────────────────────────────────────────── */
+.type-group {
+    margin: 4px 0 4px 8px;
+}
+
+.type-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 3px 0;
+}
+
+.type-item {
+    padding: 2px 0;
+}
+
+.type-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 3px 4px 3px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 3px;
+    word-break: break-all;
+    overflow: hidden;
+    transition: background 0.1s;
+}
+.type-item-row:hover {
+    background: var(--bg-hover);
+}
+.type-item-row > span:first-child {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+}
+.type-item-row > .meta {
+    flex-shrink: 0;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+/* ── request_meta 行 ──────────────────────────────────── */
+
+/* ── 上下文切换 ─────────────────────────────────────────── */
+.context-toggle {
+    font-size: 11px;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 2px 4px 2px 20px;
+    user-select: none;
+}
+.context-toggle:hover {
+    color: var(--accent-hover);
+}
+
+.context-box {
+    display: none;
+    margin: 4px 0 4px 20px;
+    padding: 6px 8px;
+    background: var(--bg-context);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    max-height: 80px;
+    overflow-y: auto;
+}
+.context-box.open {
+    display: block;
+}
+
+.context-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.type-item .meta {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+}
+
+/* ── 底部状态 ───────────────────────────────────────────── */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 14px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+}
+
+#statusText {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.mode-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--bg-tag);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mode-badge svg {
+    width: 10px;
+    height: 10px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mode-badge.meta {
+    background: var(--warning);
+    color: var(--bg-primary);
+}
+
+.mode-badge.full {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+/* ── 滚动条 ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ── request_meta 独立面板 ──────────────────────────────── */
+.request-meta-panel {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    padding: 6px 0;
+}
+.request-meta-header {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding: 4px 10px 6px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 4px;
+}
+.request-meta-panel .host-group {
+    margin-left: 4px;
+}
+
+/* ── Host 分组（request_meta 折叠） ───────────────────────── */
+.host-group {
+    margin: 2px 0 2px 16px;
+}
+.host-header {
+    cursor: pointer;
+    font-size: 12px;
+    padding: 3px 6px;
+    border-radius: 3px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    user-select: none;
+    transition: background 0.1s;
+}
+.host-header:hover {
+    background: var(--bg-hover);
+}
+.host-header::before {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid var(--text-muted);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    transition: transform 0.15s;
+    flex-shrink: 0;
+}
+.host-header.open::before {
+    transform: rotate(90deg);
+}
+.host-count {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 11px;
+}
+.host-children {
+    margin: 1px 0;
+}
+.host-request {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 4px 2px 36px;
+    color: var(--text-secondary);
+    word-break: break-all;
+    line-height: 1.5;
+}
+.request-count {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-left: 2px;
+}
+
+/* ── RequestType 分组（三级结构第二级） ──────────────────── */
+.host-type-section {
+    /* type 分组容器 */
+}
+.host-type-header {
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px 6px 2px 20px;
+    border-radius: 3px;
+    color: var(--text-primary);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.1s;
+}
+.host-type-header:hover {
+    background: var(--bg-hover);
+}
+.host-type-header::before {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid var(--text-muted);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    transition: transform 0.15s;
+    flex-shrink: 0;
+}
+.host-type-header.open::before {
+    transform: rotate(90deg);
+}
+.type-count {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 11px;
+}
+.host-type-children {
+    margin: 1px 0;
+}
+

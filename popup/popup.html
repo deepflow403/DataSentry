@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>DataSentry</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="header">
+        <h1>
+            <svg class="header-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            DataSentry
+        </h1>
+        <div class="header-actions">
+            <span class="badge" id="totalBadge">0</span>
+            <button id="btnSettings" class="btn-icon" title="设置">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <button id="btnExportJSON">JSON</button>
+        <button id="btnExportCSV">CSV</button>
+        <button id="btnExportMD">MD</button>
+        <button id="btnExportHTML">HTML</button>
+        <button id="btnCopyJSON">复制</button>
+        <button id="btnClear">清除</button>
+    </div>
+
+    <div class="filters">
+        <div class="filter-row">
+            <div class="filter-input-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="searchText" class="filter-input" placeholder="搜索命中值...">
+            </div>
+            <div class="filter-input-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <input type="text" id="filterUrl" class="filter-input" placeholder="过滤域名或 URL...">
+            </div>
+        </div>
+        <div class="filter-row">
+            <select id="filterType" class="filter-select"></select>
+            <select id="filterSource" class="filter-select">
+                <option value="">全部来源</option>
+                <option value="request_header">请求头</option>
+                <option value="request_body">请求体</option>
+                <option value="response_header">响应头</option>
+                <option value="response_body">响应体</option>
+                <option value="ws_send">WS 发送</option>
+                <option value="ws_receive">WS 接收</option>
+                <option value="dom">DOM</option>
+                <option value="request_header_adv">请求头(高)</option>
+                <option value="response_header_adv">响应头(高)</option>
+                <option value="request_meta">请求元信息</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 模式切换 -->
+    <div class="mode-toggle-bar">
+        <div class="mode-toggle">
+            <span class="mode-btn active" data-mode="include">包含</span>
+            <span class="mode-btn" data-mode="exclude">排除</span>
+        </div>
+    </div>
+
+    <!-- 类型统计条 -->
+    <div id="statsBar" class="stats-bar"></div>
+
+    <div id="results">
+        <div class="empty-state">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <p>暂无检测结果</p>
+            <p class="hint">浏览页面时，自动检测网络请求与 DOM 中的敏感信息</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span id="modeIndicator" class="mode-badge"></span>
+        <span id="statusText">就绪</span>
+    </div>
+
+    <script src="../lib/config.js"></script>
+    <script src="../lib/rules.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>DataSentry Phase 19 验证 · webRequest 高级模式</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;max-width:800px;margin:30px auto;padding:0 20px;color:#333;font-size:14px;line-height:1.6;}
+h1{color:#1a1a2e;border-bottom:3px solid #e74c3c;padding-bottom:8px;}
+h2{font-size:18px;color:#2c3e50;margin-top:28px;border-left:4px solid #3498db;padding-left:10px;}
+h3{font-size:15px;color:#555;margin-top:18px;}
+.section{border:1px solid #eee;border-radius:8px;padding:12px 16px;margin:12px 0;background:#fff;}
+code{background:#f5f5f5;padding:1px 5px;border-radius:3px;font-size:13px;word-break:break-all;}
+.dom-data{background:#fafbfc;padding:12px;border-radius:6px;border:1px dashed #ddd;margin:8px 0;font-family:'Courier New',monospace;font-size:13px;word-break:break-all;line-height:1.8;}
+.check{color:#27ae60;font-weight:600;}
+.cross{color:#e74c3c;font-weight:600;}
+.btn{padding:8px 16px;margin:4px;border:1px solid #d0d0d0;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;}
+.btn:hover{background:#f0f0f0;}
+.btn:active{background:#e0e0e0;}
+#log{background:#1a1a2e;color:#0f0;padding:10px;border-radius:6px;font-family:'Courier New',monospace;font-size:12px;max-height:300px;overflow-y:auto;line-height:1.6;}
+#log .info{color:#0f0;}
+#log .warn{color:#ff0;}
+#log .error{color:#f00;}
+#log .data{color:#0cf;}
+</style>
+</head>
+<body>
+
+<h1>🛡️ DataSentry Phase 19 验证页</h1>
+<p>此页面用于验证 webRequest 高级模式（request_header_adv / response_header_adv / request_meta）。</p>
+<p class="check">✅ 使用前请先在 Options → 实验性功能 → 启用高级网络检测</p>
+
+<div class="section">
+<h2>验证清单</h2>
+<ol style="margin-left:18px;">
+  <li class="check">Options 启用后 → Chrome 弹出权限提示 → 允许</li>
+  <li>刷新本页 → 打开 Popup → 确认 <code>request_meta</code> 出现（页面导航请求）</li>
+  <li>确认 <code>request_header_adv</code> 出现（请求头含 Cookie/Authorization 等）</li>
+  <li>确认 <code>response_header_adv</code> 出现（响应头含 Server/Content-Type 等）</li>
+  <li>点击下方「触发 Fetch」→ 确认 Fetch 请求的 header 也被 webRequest 捕获</li>
+  <li>关闭高级模式 → 确认不再新增以上 source</li>
+  <li>重新开启 → 确认恢复</li>
+</ol>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 核心规则测试数据（验证共存）           -->
+<!-- ════════════════════════════════════════ -->
+
+<h2>规则匹配测试（验证 request_header_adv / response_header_adv 经过 detector）</h2>
+<p>以下数据包含敏感信息，用于验证 webRequest 采集的头部文本是否能通过 detector.match 正确命中。</p>
+
+<div class="section">
+<h3>JWT + 手机号 + 邮箱（模拟 Cookie / Authorization 中的值）</h3>
+<p class="dom-data">
+  Cookie: session=eyJhbGciOiJIUzI1NiIsImtpZCI6InMwMyIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3ODE2MTY5NDIsImlhdCI6MTc4MTM1NzY4MiwicGx0IjotMX0.fPOevawfcJeYOd6l2W6KChVFpXF6MI896GmbpnXIKvQ; phone=13912345678;
+  Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIn0.test
+</p>
+<p class="check">↑ 如果高级模式正常 → 这些 JWT / 手机号 应出现在 <code>request_header_adv</code> 或 <code>response_header_adv</code> 的命中中</p>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 操作面板                               -->
+<!-- ════════════════════════════════════════════ -->
+
+<h2>操作面板</h2>
+
+<div class="section">
+<h3>触发网络请求</h3>
+<p>点击以下按钮生成 Fetch 请求，验证 webRequest 捕获。</p>
+<button class="btn" onclick="triggerFetch()">触发 Fetch (GET)</button>
+<button class="btn" onclick="triggerFetchPost()">触发 Fetch (POST)</button>
+<button class="btn" onclick="triggerFetchWithAuth()">触发 Fetch (带 Authorization)</button>
+<button class="btn" onclick="triggerImage()">触发图片加载</button>
+<button class="btn" onclick="triggerScript()">触发脚本加载</button>
+</div>
+
+<div class="section">
+<h3>实时日志</h3>
+<div id="log">
+<span class="info">[就绪] 点击上方按钮触发请求，打开 Popup 查看 webRequest 捕获结果</span>
+</div>
+</div>
+
+<script>
+var logDiv = document.getElementById('log');
+
+function log(msg, type) {
+  var cls = type || 'info';
+  logDiv.innerHTML += '<div class="' + cls + '">' + msg + '</div>';
+  logDiv.scrollTop = logDiv.scrollHeight;
+}
+
+function triggerFetch() {
+  log('[操作] 触发 Fetch GET → httpbin.org/get', 'info');
+  fetch('https://httpbin.org/get', {method: 'GET'})
+    .then(function(r) { return r.json(); })
+    .then(function(d) { log('[响应] GET 完成', 'data'); })
+    .catch(function(e) { log('[错误] ' + e.message, 'error'); });
+}
+
+function triggerFetchPost() {
+  log('[操作] 触发 Fetch POST → httpbin.org/post', 'info');
+  fetch('https://httpbin.org/post', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({username: 'admin', password: 'secret123'})
+  }).then(function(r) { return r.json(); })
+    .then(function(d) { log('[响应] POST 完成', 'data'); })
+    .catch(function(e) { log('[错误] ' + e.message, 'error'); });
+}
+
+function triggerFetchWithAuth() {
+  log('[操作] 触发 Fetch (带 Authorization + X-Api-Key) → httpbin.org/headers', 'info');
+  fetch('https://httpbin.org/headers', {
+    method: 'GET',
+    headers: {
+      'Authorization': 'Bearer eyJhbGciOiJIUzI1NiJ9.test.signature',
+      'X-Api-Key': 'sk_test_abcdefghijklmnopqrstuvwxyz',
+      'Cookie': 'session=eyJhbGciOiJIUzI1NiJ9.test; token=ghp_TEST_FAKE_TOKEN_DO_NOT_USE'
+    }
+  }).then(function(r) { return r.json(); })
+    .then(function(d) { log('[响应] 带 Header 的请求完成', 'data'); })
+    .catch(function(e) { log('[错误] ' + e.message, 'error'); });
+}
+
+function triggerImage() {
+  log('[操作] 触发图片加载', 'info');
+  var img = document.createElement('img');
+  img.src = 'https://httpbin.org/image/png?t=' + Date.now();
+  img.style.display = 'none';
+  img.onload = function() { log('[响应] 图片加载完成', 'data'); img.remove(); };
+  img.onerror = function() { log('[响应] 图片加载完成（有错误但请求已发出）', 'warn'); img.remove(); };
+  document.body.appendChild(img);
+}
+
+function triggerScript() {
+  log('[操作] 触发脚本加载', 'info');
+  var s = document.createElement('script');
+  s.src = 'https://httpbin.org/get?cb=' + Date.now();
+  s.onload = function() { log('[响应] 脚本加载完成', 'data'); s.remove(); };
+  s.onerror = function() { log('[响应] 脚本加载完成', 'data'); s.remove(); };
+  document.head.appendChild(s);
+}
+</script>
+
+<!-- ════════════════════════════════════════ -->
+<!-- Set-Cookie 验证说明                    -->
+<!-- ════════════════════════════════════════ -->
+
+<h2>Set-Cookie 验证</h2>
+<div class="section">
+<p>Set-Cookie 验证需要服务端在响应头中实际返回 <code>Set-Cookie</code>。当前页面无法模拟。</p>
+<p>请将以下 PHP 文件部署到服务器，访问该文件即可验证 Set-Cookie 捕获：</p>
+<pre style="background:#f8f9fa;padding:12px;border-radius:6px;font-size:13px;line-height:1.8;">
+&lt;?php
+  // save as: /set-cookie-test.php
+  header('Set-Cookie: session=eyJhbGciOiJIUzI1NiJ9.test.signature; HttpOnly; Path=/');
+  header('Set-Cookie: userToken=ghp_TEST_FAKE_TOKEN_DO_NOT_USE; Path=/');
+  header('X-Powered-By: DataSentry-Test');
+  echo 'Cookies have been set. Check DataSentry Popup for response_header_adv hits.';
+?&gt;
+</pre>
+<p class="check">部署后访问该 PHP 文件 → Popup 中应出现 <code>response_header_adv</code> 命中，内容含 <code>Set-Cookie: session=eyJ...</code>，且 JWT 和 GitHub Token 规则应命中。</p>
+<p class="check">确认命中后：上述 Set-Cookie 数据 <strong>只出现在 background SW</strong> 中，不经过 content script。</p>
+</div>
+
+<h2>验证记录表</h2>
+<div class="section">
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+<tr style="background:#f5f6f8;"><th style="text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;">#</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;">验证项</th><th style="text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;">结果</th></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">1</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">Options 启用 → 权限提示 → 允许</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">2</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">request_meta 页面导航请求出现</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">3</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">request_header_adv 请求头命中</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">4</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">response_header_adv 响应头命中</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">5</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">Cookie / Authorization 在请求头中被捕获</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">6</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">Set-Cookie 在响应头中被捕获</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">7</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">request_header_adv 与 request_header 独立计数</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">8</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">关闭高级模式后不再新增</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+<tr><td style="padding:5px 8px;border-bottom:1px solid #eee;">9</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">Set-Cookie 不出现在 content.js 日志中</td><td style="padding:5px 8px;border-bottom:1px solid #eee;">☐</td></tr>
+</table>
+</div>
+
+</body>
+</html>
